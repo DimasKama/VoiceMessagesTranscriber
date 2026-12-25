@@ -224,7 +224,7 @@ public class TranscriberSettingsScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 boolean active = fileName.equals(VoiceMessagesTranscriber.CONFIG.getData().model()) && WhisperModels.isInstalled(fileName);
                 int x = getContentX() + 2;
                 int y = getContentY() + 1;
@@ -270,7 +270,7 @@ public class TranscriberSettingsScreen extends Screen {
                     }
                 }
                 updateButtons();
-                return super.mouseClicked(event, doubleClick);
+                return true;
             }
 
             @Override

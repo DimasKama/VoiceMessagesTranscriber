@@ -27,7 +27,7 @@
     "voicemessagestranscriber.mixins.json"
   ],
   "depends": {
-    "minecraft": ">=${minecraft_version}",
+    "minecraft": ">=${min_minecraft_version}",
     "java": ">=${java_version}",
     "fabric-api": "*",
     "voicemessages": "*"

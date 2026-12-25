@@ -37,15 +37,15 @@ dependencies {
 processResources {
     def version = project.version
     def javaVersion = project.java_version
-    def minecraftVersion = project.minecraft_version
+    def minMinecraftVersion = project.min_minecraft_version
     inputs.property "version", version
     inputs.property "java_version", javaVersion
-    inputs.property "minecraft_version", minecraftVersion
+    inputs.property "min_minecraft_version", minMinecraftVersion
 
     filesMatching("fabric.mod.json") {
         expand "version": version,
                 "java_version": javaVersion,
-                "minecraft_version": minecraftVersion
+                "min_minecraft_version": minMinecraftVersion
     }
 }
 
@@ -87,7 +87,7 @@ publishMods {
     modrinth {
         projectId = "gWI7KBDc"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
-        minecraftVersions.add(minecraft_version)
+        minecraftVersions.addAll(min_minecraft_version, minecraft_version)
         requires {
             slug = "fabric-api"
         }

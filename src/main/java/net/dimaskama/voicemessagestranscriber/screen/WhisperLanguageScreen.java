@@ -135,7 +135,7 @@ public class WhisperLanguageScreen extends Screen {
             }
 
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+            public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
                 graphics.centeredText(font, name, LanguageList.this.width / 2, getContentYMiddle() - 9 / 2, -1);
             }
 
@@ -155,7 +155,7 @@ public class WhisperLanguageScreen extends Screen {
                 if (doubleClick) {
                     onDone();
                 }
-                return super.mouseClicked(event, doubleClick);
+                return true;
             }
 
             @Override
